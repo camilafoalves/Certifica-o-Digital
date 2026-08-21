@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTTPS & TLS | Segurança na Web</title>
+
+    <link rel="stylesheet" href="pratica.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- navegação -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">🔐</span>
+            <span>Web<span class="destaque">Secure</span></span>
+        </div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#http">HTTP x HTTPS</a>
+            <a href="#tls">TLS</a>
+            <a href="#handshake">Handshake</a>
+            <a href="#protocolos">Protocolos</a>
+        </nav>
+
+        <a href="#conclusao" class="nav-button">
+            Saiba mais
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- seção inicial -->
+        <section id="inicio" class="hero">
+
+            <div class="hero-content">
+
+                <div class="tag">
+                    <span></span>
+                    segurança na web
+                </div>
+
+                <h1>
+                    Protegendo a
+                    <span>comunicação</span>
+                    na Internet
+                </h1>
+
+                <p>
+                    Entenda como HTTPS, TLS, criptografia e protocolos
+                    de transporte trabalham juntos para proteger
+                    informações durante a comunicação na Web.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#http" class="button primary">
+                        Explorar conteúdo
+                    </a>
+
+                    <a href="#tls" class="button secondary">
+                        Como funciona?
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="browser-top">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="connection">
+
+                    <div class="connection-icon">
+                        🔒
+                    </div>
+
+                    <div>
+                        <small>conexão segura</small>
+                        <strong>HTTPS</strong>
+                    </div>
+
+                </div>
+
+                <div class="line"></div>
+
+                <div class="security-item">
+                    <span>✓</span>
+                    <p>dados criptografados</p>
+                </div>
+
+                <div class="security-item">
+                    <span>✓</span>
+                    <p>autenticidade verificada</p>
+                </div>
+
+                <div class="security-item">
+                    <span>✓</span>
+                    <p>integridade protegida</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- introdução -->
+        <section class="section">
+
+            <div class="section-header">
+
+                <span class="section-number">01</span>
+
+                <div>
+                    <span class="mini-title">conceito</span>
+
+                    <h2>
+                        O que é segurança na Web?
+                    </h2>
+                </div>
+
+            </div>
+
+            <div class="intro-grid">
+
+                <div class="intro-text">
+
+                    <p>
+                        Quando acessamos um site, diversas informações
+                        são transmitidas entre o nosso dispositivo e o
+                        servidor. Sem mecanismos de segurança, esses
+                        dados poderiam ser interceptados ou modificados.
+                    </p>
+
+                    <p>
+                        É nesse contexto que entram tecnologias como
+                        <strong>HTTPS</strong> e <strong>TLS</strong>,
+                        responsáveis por proteger a comunicação entre
+                        cliente e servidor.
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <span class="card-icon">🛡️</span>
+
+                    <h3>
+                        Três pilares
+                    </h3>
+
+                    <div class="pillars">
+
+                        <span>confidencialidade</span>
+                        <span>integridade</span>
+                        <span>autenticidade</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- http x https -->
+        <section id="http" class="section dark-section">
+
+            <div class="section-header">
+
+                <span class="section-number">02</span>
+
+                <div>
+                    <span class="mini-title">comparação</span>
+
+                    <h2>
+                        HTTP × HTTPS
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="comparison">
+
+                <div class="protocol-card">
+
+                    <div class="protocol-header http-header">
+                        <span>HTTP</span>
+                        <small>porta 80</small>
+                    </div>
+
+                    <h3>
+                        HyperText Transfer Protocol
+                    </h3>
+
+                    <p>
+                        Realiza a comunicação entre navegador e
+                        servidor, mas não fornece criptografia
+                        para os dados transmitidos.
+                    </p>
+
+                    <ul>
+                        <li>✕ não possui criptografia</li>
+                        <li>✕ menor proteção</li>
+                        <li>✓ comunicação básica</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="versus">
+                    VS
+                </div>
+
+
+                <div class="protocol-card featured">
+
+                    <div class="protocol-header https-header">
+                        <span>HTTPS</span>
+                        <small>porta 443</small>
+                    </div>
+
+                    <h3>
+                        HTTP + TLS
+                    </h3>
+
+                    <p>
+                        Utiliza o protocolo HTTP combinado com
+                        TLS para proteger os dados durante a
+                        comunicação.
+                    </p>
+
+                    <ul>
+                        <li>✓ dados criptografados</li>
+                        <li>✓ autenticidade</li>
+                        <li>✓ integridade</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- tls -->
+        <section id="tls" class="section">
+
+            <div class="section-header">
+
+                <span class="section-number">03</span>
+
+                <div>
+                    <span class="mini-title">segurança</span>
+
+                    <h2>
+                        TLS: a camada de proteção
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="tls-layout">
+
+                <div class="tls-main">
+
+                    <div class="tls-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        Transport Layer Security
+                    </h3>
+
+                    <p>
+                        O TLS é um protocolo de segurança responsável
+                        por estabelecer uma comunicação protegida
+                        entre o cliente e o servidor.
+                    </p>
+
+                    <p>
+                        Ele utiliza mecanismos de criptografia,
+                        autenticação e integridade para reduzir
+                        os riscos durante a transmissão dos dados.
+                    </p>
+
+                </div>
+
+
+                <div class="tls-features">
+
+                    <div class="feature">
+                        <span>01</span>
+                        <div>
+                            <h3>criptografia</h3>
+                            <p>
+                                Protege os dados contra leitura
+                                não autorizada.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>02</span>
+                        <div>
+                            <h3>autenticação</h3>
+                            <p>
+                                Ajuda a confirmar a identidade
+                                do servidor.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>03</span>
+                        <div>
+                            <h3>integridade</h3>
+                            <p>
+                                Permite detectar alterações
+                                indevidas nos dados.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- handshake -->
+        <section id="handshake" class="section dark-section">
+
+            <div class="section-header">
+
+                <span class="section-number">04</span>
+
+                <div>
+                    <span class="mini-title">processo</span>
+
+                    <h2>
+                        Como funciona o TLS Handshake?
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="handshake">
+
+                <div class="step">
+
+                    <span class="step-number">01</span>
+
+                    <div class="step-icon">
+                        💻
+                    </div>
+
+                    <h3>cliente</h3>
+
+                    <p>
+                        O navegador inicia a comunicação
+                        com o servidor.
+                    </p>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="step">
+
+                    <span class="step-number">02</span>
+
+                    <div class="step-icon">
+                        🖥️
+                    </div>
+
+                    <h3>servidor</h3>
+
+                    <p>
+                        O servidor apresenta seu certificado
+                        digital.
+                    </p>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="step">
+
+                    <span class="step-number">03</span>
+
+                    <div class="step-icon">
+                        🔑
+                    </div>
+
+                    <h3>chaves</h3>
+
+                    <p>
+                        Cliente e servidor estabelecem
+                        os parâmetros de segurança.
+                    </p>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="step">
+
+                    <span class="step-number">04</span>
+
+                    <div class="step-icon">
+                        🔒
+                    </div>
+
+                    <h3>conexão segura</h3>
+
+                    <p>
+                        A comunicação passa a utilizar
+                        criptografia.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- criptografia -->
+        <section class="section">
+
+            <div class="section-header">
+
+                <span class="section-number">05</span>
+
+                <div>
+                    <span class="mini-title">tecnologia</span>
+
+                    <h2>
+                        Criptografia
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="crypto-grid">
+
+                <article class="crypto-card">
+
+                    <span class="crypto-number">
+                        01
+                    </span>
+
+                    <div class="crypto-icon">
+                        🔑
+                    </div>
+
+                    <h3>
+                        criptografia simétrica
+                    </h3>
+
+                    <p>
+                        Utiliza uma mesma chave para
+                        criptografar e descriptografar
+                        os dados.
+                    </p>
+
+                    <div class="crypto-tag">
+                        mesma chave
+                    </div>
+
+                </article>
+
+
+                <article class="crypto-card highlighted">
+
+                    <span class="crypto-number">
+                        02
+                    </span>
+
+                    <div class="crypto-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        criptografia assimétrica
+                    </h3>
+
+                    <p>
+                        Utiliza um par de chaves:
+                        uma pública e outra privada.
+                    </p>
+
+                    <div class="crypto-tag">
+                        duas chaves
+                    </div>
+
+                </article>
+
+
+                <article class="crypto-card">
+
+                    <span class="crypto-number">
+                        03
+                    </span>
+
+                    <div class="crypto-icon">
+                        ⚡
+                    </div>
+
+                    <h3>
+                        chave de sessão
+                    </h3>
+
+                    <p>
+                        Pode ser utilizada durante a sessão
+                        para realizar a comunicação de forma
+                        eficiente.
+                    </p>
+
+                    <div class="crypto-tag">
+                        comunicação
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- protocolos -->
+        <section id="protocolos" class="section dark-section">
+
+            <div class="section-header">
+
+                <span class="section-number">06</span>
+
+                <div>
+                    <span class="mini-title">transporte</span>
+
+                    <h2>
+                        TCP × UDP
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="tcp-udp">
+
+                <div class="transport-card">
+
+                    <div class="transport-title">
+                        <span>TCP</span>
+                        <small>confiabilidade</small>
+                    </div>
+
+                    <p>
+                        O TCP estabelece uma comunicação orientada
+                        à conexão e busca garantir que os dados
+                        sejam entregues corretamente.
+                    </p>
+
+                    <div class="transport-points">
+                        <span>✓ conexão</span>
+                        <span>✓ confirmação</span>
+                        <span>✓ ordenação</span>
+                    </div>
+
+                </div>
+
+
+                <div class="transport-card">
+
+                    <div class="transport-title">
+                        <span>UDP</span>
+                        <small>velocidade</small>
+                    </div>
+
+                    <p>
+                        O UDP não estabelece uma conexão tradicional
+                        e prioriza uma transmissão mais simples e
+                        rápida.
+                    </p>
+
+                    <div class="transport-points">
+                        <span>✓ baixa sobrecarga</span>
+                        <span>✓ rapidez</span>
+                        <span>✓ simplicidade</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- portas -->
+        <section class="section ports-section">
+
+            <div class="section-header">
+
+                <span class="section-number">07</span>
+
+                <div>
+                    <span class="mini-title">conexões</span>
+
+                    <h2>
+                        Portas utilizadas
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="ports">
+
+                <div class="port">
+
+                    <div class="port-number">
+                        80
+                    </div>
+
+                    <div>
+                        <span>HTTP</span>
+                        <p>
+                            comunicação HTTP tradicional
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="port secure-port">
+
+                    <div class="port-number">
+                        443
+                    </div>
+
+                    <div>
+                        <span>HTTPS</span>
+                        <p>
+                            comunicação HTTP protegida por TLS
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- conclusão -->
+        <section id="conclusao" class="final-section">
+
+            <div class="final-content">
+
+                <span class="mini-title">
+                    conclusão
+                </span>
+
+                <h2>
+                    Segurança é parte essencial
+                    da Web moderna.
+                </h2>
+
+                <p>
+                    HTTPS, TLS, criptografia e protocolos de transporte
+                    trabalham em conjunto para tornar a comunicação
+                    digital mais segura e confiável.
+                </p>
+
+                <a href="#inicio" class="button primary">
+                    voltar ao início ↑
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- rodapé -->
+    <footer>
+
+        <div class="footer-logo">
+            Web<span>Secure</span>
+        </div>
+
+        <p>
+            Projeto acadêmico sobre segurança na Web.
+        </p>
+
+        <span>
+            HTML + CSS • 2026
+        </span>
+
+    </footer>
+
+</body>
+
+</html>
+```
